@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>SENTIMENT ANALYSIS</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+
+    <div class="container">
+
+    <h1>Sentiment Analysis</h1>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <label for="text">Enter Your Opinion</label>
+
+        <textarea
+            id="text"
+            name="text"
+            placeholder="Type your opinion here...">
+        </textarea>
+
+        <div class="button-container">
+            <button type="submit">
+                Analyze
+            </button>
+        </div>
+
+    </form>
+
+    <div class="result">
+        {{ result }}
+    </div>
+
+</div>
+
+</body>
+
+</html>
